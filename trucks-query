@@ -1,0 +1,28 @@
+CREATE TABLE truck_mileage STORED AS ORC AS
+SELECT truckid,
+       driverid,
+       rdate,
+       miles,
+       gas,
+       miles / gas AS mpg
+FROM trucks
+LATERAL VIEW stack(18,   -- number of rows you want to generate
+    'jun13', jun13_miles, jun13_gas,
+    'may13', may13_miles, may13_gas,
+    'apr13', apr13_miles, apr13_gas,
+    'mar13', mar13_miles, mar13_gas,
+    'feb13', feb13_miles, feb13_gas,
+    'jan13', jan13_miles, jan13_gas,
+    'dec12', dec12_miles, dec12_gas,
+    'nov12', nov12_miles, nov12_gas,
+    'oct12', oct12_miles, oct12_gas,
+    'sep12', sep12_miles, sep12_gas,
+    'aug12', aug12_miles, aug12_gas,
+    'jul12', jul12_miles, jul12_gas,
+    'jun12', jun12_miles, jun12_gas,
+    'may12', may12_miles, may12_gas,
+    'apr12', apr12_miles, apr12_gas,
+    'mar12', mar12_miles, mar12_gas,
+    'feb12', feb12_miles, feb12_gas,
+    'jan12', jan12_miles, jan12_gas
+) dummyalias AS rdate, miles, gas;
